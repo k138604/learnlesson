@@ -1,0 +1,24 @@
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+cmake_minimum_required(VERSION 3.15)
+project(LessonCPLUSPLUS)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -Wextra -Wpedantic")
+
+add_executable(LessonCPLUSPLUS 
+  src/main.cpp
+  src/lesson1.cpp
+  src/lesson2.cpp
+)
+
+# ============================================
+# 7. 指定头文件搜索路径
+# ============================================
+target_include_directories(${PROJECT_NAME}
+    PRIVATE
+        ${CMAKE_CURRENT_SOURCE_DIR}/include
+    # 如果有第三方库的头文件路径，加在这里
+    # /path/to/third_party/include
+)
