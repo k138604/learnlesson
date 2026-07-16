@@ -7,7 +7,7 @@ int lesson2() {
   // 初始化的几种方式
   int units_sold0 = 0;
   int units_sold1 = {0};
-  int units_sold2{0}; // 列表初始化
+  int units_sold2{0}; // 列表初始化 后边还会解释
   int units_sold3(0);
   // 基础数据类型
   // bool、char、wchar_t、char16_t、char32_t、short、int、long、long
