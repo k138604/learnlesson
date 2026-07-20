@@ -7,12 +7,18 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -Wextra -Wpedantic")
 
-add_executable(LessonCPLUSPLUS 
-  src/main.cpp
-  src/lesson1.cpp
-  src/lesson2.cpp
-  src/lesson3.cpp
-)
+#add_executable(LessonCPLUSPLUS 
+#  src/main.cpp
+#  src/lesson1.cpp
+#  src/lesson2.cpp
+#  src/lesson3.cpp
+#)
+
+# 收集所有源文件（自动检测新增）
+file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS "src/*.cpp")
+
+# 添加可执行文件
+add_executable(${PROJECT_NAME} ${SOURCES})
 
 # ============================================
 # 7. 指定头文件搜索路径
