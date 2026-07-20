@@ -6,8 +6,8 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -Wextra -Wpedantic")
-
-#add_executable(LessonCPLUSPLUS 
+#大型项目推荐 精细化控制，避免引入错误文件
+#add_executable(${PROJECT_NAME} 
 #  src/main.cpp
 #  src/lesson1.cpp
 #  src/lesson2.cpp
