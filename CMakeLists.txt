@@ -11,6 +11,7 @@ add_executable(LessonCPLUSPLUS
   src/main.cpp
   src/lesson1.cpp
   src/lesson2.cpp
+  src/lesson3.cpp
 )
 
 # ============================================
