@@ -45,5 +45,74 @@ int lesson3() {
     std::cout << *it << " ";
   }
   int a = static_cast<int>(v3.size()); // 强制类型转换  应该尽量避免强制类型转换
+  std::cout << std::endl;
+  lesson3_1();
   return 0;
+}
+
+// 虚函数 virtual  普通虚函数可选重载
+// 纯虚函数必须重载，否则当前子类会成为抽象类无法实例化   virtual void fun() =
+// 0; void fun() overvide {} 析构虚函数 特殊，不用重载，编译器自动实现
+
+class Character {
+public:
+  Character(const std::string &name, int hp, int mp)
+      : hp_(hp), mp_(mp), name_(name) {
+    std::cout << "创建了对象" << name_ << "\n";
+  } // 构造函数 初始化顺序按照声明顺序，建议一致避免潜在问题
+  virtual ~Character() = default; // 虚析构函数 特殊函数可以用default
+  void printinfo() const {        // 只能获取信息，不能改变对象状态
+    std::cout << "姓名:" << name_;
+    std::cout << "血量" << hp_;
+    std::cout << "法力值" << mp_ << std::endl;
+  }
+  virtual void useSkill(int skill) { // 虚函数，可选择重载
+    std::cout << name_ << "使用了技能" << skill;
+  }
+  virtual void dead() = 0; // 纯虚函数，必须重载  当前类是个抽象类，不能实例化
+  virtual void jump() final { // final代表最终版本，不能被重载
+    std::cout << "跳了一下\n";
+  }
+
+protected: // private 只有当前类可以访问 子类无法访问   protected 子类可以访问
+           // 只有public在外部可访问
+  int hp_;
+  int mp_;
+  std::string name_;
+};
+
+class Warrior : public Character { // 继承父类
+public:
+  Warrior(const std::string name) : Character(name, 100, 100) {} // 子类构造函数
+  void useSkill(int skill) override {
+    std::string skillName = "";
+    switch (skill) {
+    case 1:
+      std::cout << "使用了火系技能\n";
+      break;
+    case 2:
+      std::cout << "使用了水系技能\n";
+      break;
+    default:
+      std::cout << "使用了无效技能\n";
+      break;
+    }
+  }
+  void dead() override {
+    std::cout << name_ << "已死亡\n";
+    hp_ = 0;
+    mp_ = 0;
+  }
+
+protected:
+  int level = 0;
+};
+
+void lesson3_1() {
+  Warrior wa("大菠萝");
+  wa.useSkill(1);
+  wa.jump();
+  wa.dead();
+  // wa.hp_;   外部访问
+  wa.printinfo();
 }
