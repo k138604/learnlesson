@@ -116,16 +116,16 @@ void lesson3_1() {
   // wa.hp_;   外部访问
   wa.printinfo();
   std::vector<Character *> team;
-  team.push_back(new Warrior("关羽"));
+  team.push_back(new Warrior("关羽")); // new  放到堆上返回指针，需要手动释放
   team.push_back(new Warrior("诸葛亮"));
   for (Character *p : team) {
     p->printinfo();
   }
-  for (Character *p : team) {
+  for (Character *p : team) { // 堆上需要手动delete释放
     delete p;
   }
   std::vector<Warrior> team1;
-  team1.push_back(Warrior("张三"));
+  team1.push_back(Warrior("张三")); // 临时匿名对象 语句结束销毁
   team1.push_back(Warrior("李四"));
   team1.emplace_back(
       "王五"); // 不创建临时对象，在vector内存里就地构造对象，现代C++推荐写法
