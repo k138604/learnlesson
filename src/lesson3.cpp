@@ -115,4 +115,21 @@ void lesson3_1() {
   wa.dead();
   // wa.hp_;   外部访问
   wa.printinfo();
+  std::vector<Character *> team;
+  team.push_back(new Warrior("关羽"));
+  team.push_back(new Warrior("诸葛亮"));
+  for (Character *p : team) {
+    p->printinfo();
+  }
+  for (Character *p : team) {
+    delete p;
+  }
+  std::vector<Warrior> team1;
+  team1.push_back(Warrior("张三"));
+  team1.push_back(Warrior("李四"));
+  team1.emplace_back(
+      "王五"); // 不创建临时对象，在vector内存里就地构造对象，现代C++推荐写法
+  for (Warrior &c : team1) {
+    c.printinfo();
+  }
 }
