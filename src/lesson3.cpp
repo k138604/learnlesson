@@ -1,8 +1,23 @@
 #include "lesson3.h"
+#include <algorithm>
 #include <cctype>
+#include <exception>
+#include <fstream> //文件处理
 #include <iostream>
+#include <memory>
+#include <numeric>
+#include <ostream>
+#include <stdexcept>
 #include <string>
 #include <vector>
+template <typename T>
+T // 函数模板 类模板实现时需要显示指定类型
+add(T a, T b) {
+  return a + b;
+}
+// add<int>(10,20) {...}  //显示指定模板类型是int
+// 模板函数和普通函数，优先调用普通函数
+
 // using namespace std;
 // 声明  每个名字都需要单独声明，大型项目不建议使用
 // using std::cin 声明后可以直接用cin
@@ -56,7 +71,7 @@ int lesson3() {
 
 class Character {
 public:
-  Character(const std::string &name, int hp, int mp)
+  Character(int hp, int mp, const std::string &name)
       : hp_(hp), mp_(mp), name_(name) {
     std::cout << "创建了对象" << name_ << "\n";
   } // 构造函数 初始化顺序按照声明顺序，建议一致避免潜在问题
@@ -83,7 +98,7 @@ protected: // private 只有当前类可以访问 子类无法访问   protected
 
 class Warrior : public Character { // 继承父类
 public:
-  Warrior(const std::string name) : Character(name, 100, 100) {} // 子类构造函数
+  Warrior(const std::string name) : Character(100, 100, name) {} // 子类构造函数
   void useSkill(int skill) override {
     std::string skillName = "";
     switch (skill) {
@@ -103,6 +118,8 @@ public:
     hp_ = 0;
     mp_ = 0;
   }
+
+  ~Warrior() { std::cout << name_ << "对象销毁了\n"; }
 
 protected:
   int level = 0;
@@ -132,4 +149,56 @@ void lesson3_1() {
   for (Warrior &c : team1) {
     c.printinfo();
   }
+
+  // 统一初始化 大括号初始化
+  int a{1};
+  std::string s{"hello"};
+  std::vector<int> v1{1, 2, 3, 4, 5};
+
+  // 三种智能指针  new之后无需delete,自动释放
+  // unique_ptr 独占所有权 shared_ptr 共享所有权 weak_ptr 弱引用 打破循环引用
+  std::unique_ptr<Character> p(new Warrior("悟空")); // C++11
+  auto p1 =
+      std::make_unique<Warrior>("唐僧"); // 推荐写法 C++14   不能复制，可以转移
+                                         // move(p),转移后指针是nullptr
+  p->printinfo();
+  p1->printinfo();
+  auto p2 = std::make_shared<Warrior>("猪八戒"); // 共享指针
+  std::cout << "对象引用计数:" << p2.use_count() << "\n";
+  auto p3 = p2; // 复制
+  std::cout << "对象引用计数:" << p3.use_count() << "\n";
+  // 引用数为0后，自动释放
+  std::vector<int> va1{1, 5, 4, 3, 2, 7, 6};
+  std::sort(va1.begin(), va1.end(), [](int a, int b) {
+    return a < b;
+  }); // 不用写返回值类型，自动推导lambda
+  //[] 获取外部变量
+  std::cout << "排序结果\n";
+  for (int a : va1) {
+    std::cout << a << " ";
+  }
+  std::cout << std::endl;
+
+  int cc = 11;
+  int count = 0;
+  std::vector<int> v22{12, 34, 54, 22, 11};
+  std::for_each(v22.begin(), v22.end(), [cc, &count](int a) {
+    if (a > cc) {
+      count++;
+    }
+  });
+  std::cout << "大于11的数字个数:" << count << std::endl;
+  int sum = std::accumulate(v22.begin(), v22.end(), 0); // 求和
+  // 常用STL算法  排序 sort  查找 find find_if 求和 accumulate count_if 汇总
+  // min_element max_element 求最大最小值
+
+  std::ofstream outFile("1.md");
+  if (!outFile.is_open()) {
+    std::cout << "文件打开失败\n";
+    throw std::runtime_error("文件打开失败");
+  }
+  outFile << "111111111\n";
+  outFile << "222222222\n";
+  outFile << "333333333\n";
+  outFile.close();
 }
